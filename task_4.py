@@ -18,13 +18,14 @@ def get_department_stats(employees, target_department):
             count_employees += 1
     average_salary = round(total_salary / count_employees,2)
     top_earner_salary = max(department_employees, key=lambda x: x["salary"])
+    top_earner_salary["bonus"]=top_earner_salary["salary"]*0.1
     return{"Department": target_department,
            "Average salary": average_salary,
            "Top earner": top_earner_salary["name"],
-           "Number of employees": count_employees,
+           "Bonus": top_earner_salary["bonus"],
+           "Number of employees": count_employees
            }
 
 print(get_department_stats(employees,"IT"))
-print(get_department_stats(employees,"HR"))
 print(get_department_stats(employees,"Marketing"))
 
