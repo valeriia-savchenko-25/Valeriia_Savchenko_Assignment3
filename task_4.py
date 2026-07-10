@@ -6,12 +6,25 @@ employees = [
     {"name": "Андрій","department": "IT","salary": 48000},
     {"name": "Марія","department": "IT","salary": 52000},
 ]
-salary_it = []
-count_it = 0
-for employee in employees:
-    if employee["department"]=="IT":
-        salary_it+=employee["salary"]
-        count_it+=1
-print(f"")
 
+def get_department_stats(employees, target_department):
+    department_employees = []
+    total_salary = 0
+    count_employees = 0
+    for employee in employees:
+        if employee["department"]==target_department:
+            department_employees.append(employee)
+            total_salary += employee["salary"]
+            count_employees += 1
+    average_salary = round(total_salary / count_employees,2)
+    top_earner_salary = max(department_employees, key=lambda x: x["salary"])
+    return{"Department": target_department,
+           "Average salary": average_salary,
+           "Top earner": top_earner_salary["name"],
+           "Number of employees": count_employees,
+           }
+
+print(get_department_stats(employees,"IT"))
+print(get_department_stats(employees,"HR"))
+print(get_department_stats(employees,"Marketing"))
 
